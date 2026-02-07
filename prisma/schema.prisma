@@ -1,0 +1,95 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+model TagDictionary {
+  id         String   @id @default(cuid())
+  version    String
+  uploadedAt DateTime @default(now())
+  json       Json
+}
+
+model Item {
+  id             String   @id @default(cuid())
+  itemId         String
+  bank           String
+  sourceSet      String
+  channel        String
+  touchpoint     String
+  timestampUtc   DateTime?
+  text           String
+  rating         Float?
+  engagement     Json?
+  languageHint   String?
+  permalink      String?
+  authorType     String?
+  rawMetadata    Json?
+  createdAt      DateTime @default(now())
+  tags           ItemTag[]
+  analysisRuns   AnalysisRunItem[]
+}
+
+model ItemTag {
+  id         String  @id @default(cuid())
+  itemId     String
+  tagId      String
+  role       String
+  confidence Float
+  evidence   Json
+  item       Item    @relation(fields: [itemId], references: [id])
+
+  @@index([itemId])
+}
+
+model AnalysisRun {
+  id           String   @id @default(cuid())
+  targetBank   String
+  competitors  Json
+  params       Json
+  createdAt    DateTime @default(now())
+  items        AnalysisRunItem[]
+  scoreSnapshots ScoreSnapshot[]
+  nbas         Nba[]
+}
+
+model AnalysisRunItem {
+  id        String @id @default(cuid())
+  runId     String
+  itemId    String
+  run       AnalysisRun @relation(fields: [runId], references: [id])
+  item      Item @relation(fields: [itemId], references: [id])
+
+  @@index([runId])
+  @@index([itemId])
+}
+
+model ScoreSnapshot {
+  id          String   @id @default(cuid())
+  runId       String
+  bank        String
+  channel     String
+  pxs         Float
+  bxs         Float
+  churnIndex  Float
+  diagnostics Json
+  createdAt   DateTime @default(now())
+  run         AnalysisRun @relation(fields: [runId], references: [id])
+
+  @@index([runId])
+}
+
+model Nba {
+  id        String   @id @default(cuid())
+  runId     String
+  bank      String
+  nba       Json
+  createdAt DateTime @default(now())
+  run       AnalysisRun @relation(fields: [runId], references: [id])
+
+  @@index([runId])
+}

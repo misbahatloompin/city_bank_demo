@@ -1,0 +1,32 @@
+[
+  {
+    "item_id": "fo-1",
+    "bank": "City Bank",
+    "source_set": "target_facebook_owned",
+    "channel": "facebook_owned",
+    "touchpoint": "FacebookPage",
+    "timestamp_utc": "2024-08-10T08:00:00.000Z",
+    "text": "We are performing scheduled maintenance tonight. Thank you for your patience.",
+    "rating": null,
+    "engagement": { "likes": 10, "comments": 2, "shares": 1 },
+    "language_hint": "en",
+    "permalink": "https://facebook.com/post/1",
+    "author_type": "brand",
+    "raw_metadata": { "type": "post" }
+  },
+  {
+    "item_id": "fo-2",
+    "bank": "City Bank",
+    "source_set": "target_facebook_owned",
+    "channel": "facebook_owned",
+    "touchpoint": "FacebookPage",
+    "timestamp_utc": "2024-08-10T07:00:00.000Z",
+    "text": "Fraud awareness: never share your OTP with anyone.",
+    "rating": null,
+    "engagement": { "likes": 30, "comments": 4, "shares": 3 },
+    "language_hint": "en",
+    "permalink": "https://facebook.com/post/2",
+    "author_type": "brand",
+    "raw_metadata": { "type": "post" }
+  }
+]

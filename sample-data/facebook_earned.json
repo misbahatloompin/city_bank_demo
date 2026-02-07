@@ -1,0 +1,17 @@
+[
+  {
+    "item_id": "fe-1",
+    "bank": "City Bank",
+    "source_set": "facebook_earned",
+    "channel": "facebook_earned",
+    "touchpoint": "FacebookMention",
+    "timestamp_utc": "2024-08-10T06:00:00.000Z",
+    "text": "Money stuck after transfer. Please respond in inbox.",
+    "rating": null,
+    "engagement": { "likes": 3, "comments": 1, "shares": 0 },
+    "language_hint": "en",
+    "permalink": "https://facebook.com/post/3",
+    "author_type": "customer",
+    "raw_metadata": { "type": "comment" }
+  }
+]

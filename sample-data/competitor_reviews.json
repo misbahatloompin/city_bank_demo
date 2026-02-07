@@ -1,0 +1,17 @@
+[
+  {
+    "item_id": "cr-1",
+    "bank": "Rival Bank",
+    "source_set": "competitor_reviews",
+    "channel": "google_play",
+    "touchpoint": "MobileApp_Main",
+    "timestamp_utc": "2024-08-10T09:00:00.000Z",
+    "text": "Pending transfer took too long. Money stuck.",
+    "rating": 2,
+    "engagement": null,
+    "language_hint": "en",
+    "permalink": null,
+    "author_type": "customer",
+    "raw_metadata": { "store": "google_play" }
+  }
+]
