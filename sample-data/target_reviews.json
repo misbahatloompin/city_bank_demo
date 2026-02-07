@@ -1,0 +1,32 @@
+[
+  {
+    "item_id": "tr-1",
+    "bank": "City Bank",
+    "source_set": "target_reviews",
+    "channel": "google_play",
+    "touchpoint": "MobileApp_Main",
+    "timestamp_utc": "2024-08-10T10:00:00.000Z",
+    "text": "OTP not received and login failed. Worst experience.",
+    "rating": 1,
+    "engagement": null,
+    "language_hint": "en",
+    "permalink": null,
+    "author_type": "customer",
+    "raw_metadata": { "store": "google_play" }
+  },
+  {
+    "item_id": "tr-2",
+    "bank": "City Bank",
+    "source_set": "target_reviews",
+    "channel": "google_play",
+    "touchpoint": "MobileApp_Main",
+    "timestamp_utc": "2024-08-09T10:00:00.000Z",
+    "text": "App performance is great. Love the new update!",
+    "rating": 5,
+    "engagement": null,
+    "language_hint": "en",
+    "permalink": null,
+    "author_type": "customer",
+    "raw_metadata": { "store": "google_play" }
+  }
+]
