@@ -1,0 +1,74 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+model TagDictionary {
+  id         String   @id @default(cuid())
+  version    String
+  uploadedAt DateTime @default(now())
+  json       Json
+}
+
+model Item {
+  id            String   @id @default(cuid())
+  itemId        String   @unique
+  bank          String
+  sourceSet     String
+  channel       String
+  touchpoint    String
+  timestampUtc  DateTime?
+  text          String
+  rating        Float?
+  engagement    Json?
+  languageHint  String?
+  permalink     String?
+  authorType    String?
+  rawMetadata   Json?
+  tags          ItemTag[]
+}
+
+model ItemTag {
+  id        String @id @default(cuid())
+  item      Item   @relation(fields: [itemId], references: [id])
+  itemId    String
+  tagId     String
+  role      String
+  confidence Float
+  evidence  Json
+}
+
+model AnalysisRun {
+  id          String   @id @default(cuid())
+  targetBank  String
+  competitors Json
+  params      Json
+  createdAt   DateTime @default(now())
+  scores      ScoreSnapshot[]
+  nbas        Nba[]
+}
+
+model ScoreSnapshot {
+  id         String   @id @default(cuid())
+  run        AnalysisRun @relation(fields: [runId], references: [id])
+  runId      String
+  bank       String
+  channel    String
+  pxs        Float
+  bxs        Float
+  churnIndex Float
+  diagnostics Json
+  createdAt  DateTime @default(now())
+}
+
+model Nba {
+  id    String @id @default(cuid())
+  run   AnalysisRun @relation(fields: [runId], references: [id])
+  runId String
+  bank  String
+  nba   Json
+}
